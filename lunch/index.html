@@ -68,7 +68,7 @@
   .code-input { flex: 1 1 160px; min-width: 0; font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--navy); background: var(--cream); border: 1px solid #b9b2a7; padding: 12px 14px; border-radius: 0; }
   .btn-dark { flex: 0 0 auto; display: inline-block; background: linear-gradient(#25384c, #1b2a3a); color: var(--cream); border: 0; padding: 0 24px; min-height: 52px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
   .btn-dark:disabled { opacity: 0.7; cursor: wait; }
-  a.btn-dark { padding: 15px 26px; min-height: 0; }
+  a.btn-dark, #lunch-link { padding: 15px 26px; min-height: 0; }
   .error { font-size: 14px; color: var(--brick); font-weight: 600; margin: 12px 0 0; }
   .eyebrow { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brick); font-weight: 700; margin-bottom: 10px; }
   .reveal p { font-size: 15px; line-height: 1.6; color: var(--body); margin: 0 0 18px; }
@@ -110,7 +110,7 @@
         </button>
         <div class="panel" id="lunch-panel" hidden>
           <form id="lunch-form" novalidate>
-            <label for="lunch-code">Enter the 6-character code from your letter or email.</label>
+            <label for="lunch-code">Enter the 6-character code from your card or email.</label>
             <div class="code-row">
               <input id="lunch-code" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="XXXXXX">
               <button type="submit" class="btn-dark" id="lunch-submit">Unlock</button>
@@ -120,7 +120,7 @@
           <div class="reveal" id="lunch-reveal" role="status" hidden>
             <div class="eyebrow">Code accepted</div>
             <p>Your DoorDash voucher is ready. The link works once, so open it on the device where you'll order.</p>
-            <a class="btn-dark" id="lunch-link" href="#" target="_blank" rel="noopener noreferrer">Open my DoorDash voucher →</a>
+            <button type="button" class="btn-dark" id="lunch-link">Open my DoorDash voucher →</button>
           </div>
         </div>
       </div>
@@ -152,13 +152,58 @@
 <script>
 // ---------------------------------------------------------------------------
 // Encrypted voucher list. Regenerate with lunch_codes.py and paste over this array.
-// DEMO entry: code ASCD26 -> https://www.doordash.com/?demo-voucher  (DELETE BEFORE GOING LIVE)
+// 10 x $30 DoorDash vouchers, valid 2026-12-03 to 2027-01-31.
 // ---------------------------------------------------------------------------
 const VOUCHERS = [
   {
-    "s": "L+IbVvbPqcmalpQSDFXsHA==",
-    "i": "+pAQjtGB1i6fSlxk",
-    "c": "HQGiJW2Swm0t7y4Vrk6jwkVJJ9Sd14LEYvOAow+vVAHQ+Bob091wpZzTIVgNpJK7Ofr8x+2N"
+    "s": "ntfg7G28/biehcXgz9qkfw==",
+    "i": "k7VkZ8ItqsCWI4oI",
+    "c": "8hUPjmS7py+RP11PyR9hZ7HZDZmdx5C8RDBFrNnii8nl6Op5unNckxNGFT8OEKE="
+  },
+  {
+    "s": "RyWBnjbr/tVmOuuvf7JKhw==",
+    "i": "9VpfRHcnitsJxMHD",
+    "c": "9LB+l62X/KkE3z8SR7UMnEL2/4b2RD4zNB5c1e3YZOCZ9E4K6ObiblLqeIHy4so="
+  },
+  {
+    "s": "9+6BzEQpYVVAWdwbj++N7g==",
+    "i": "JgKyEUIkLVoZqd/V",
+    "c": "sJC9zEYXuzJqcCdPRWL5nrdcQGSUxDHxuguvqSKHAq0nz275x9XuT426UHvuHzc="
+  },
+  {
+    "s": "EqlvQRa7JMW8Ci5xrLY8Dg==",
+    "i": "+MOiOzLeTNW6cOTs",
+    "c": "lG1N3C8JeZVlbfZ2GuvZXkCaSsHCyoiTZC6c5rqrhqE7JNw67XiVBNnZnxAwA58="
+  },
+  {
+    "s": "Uu6HW1VI57oUJQLIieo1MQ==",
+    "i": "JMNbPCDW34Ay4DqB",
+    "c": "gYfwI1pJRTiltBnzJG6i+Tf+YRbyce5dTdu8KvTlOpn9e7uObRm7PjXLj3LIeIw="
+  },
+  {
+    "s": "zZUGCtIbfMwgRuU/fckkAw==",
+    "i": "DnjzbZ+Aw/EtzfIj",
+    "c": "KpPRpN3/RythcT1c+oAComh/wbkchuIauPJ5NOmFAenzUcvUGDi6+Z8oGcnLwGw="
+  },
+  {
+    "s": "BD1HBUa8egc7tFvYQmgHWQ==",
+    "i": "V5FXXZg27quQPbhn",
+    "c": "pjYsFSa7Zp6cvEyqJROGN688gA8iXwbvOhj7JLQG3dhn1udrI0cMUhmKmWIg8fk="
+  },
+  {
+    "s": "tt8PEgmtF31aMb0zgnVouQ==",
+    "i": "Zz7Io6BeS2UzE/kn",
+    "c": "x+UQSQdR5VlIS2pPcp/zhmcogBsmFszvFkcGaf61tDc45Ka/rU7TXEicBWstR/I="
+  },
+  {
+    "s": "X0hqmAfuf4brJikdtgAcfQ==",
+    "i": "NIImXNwblm77YLYd",
+    "c": "YskPkBZOmEJWf7xtVkejPIfbAE7DtJzwPta8wFM18PpNgi48sWB4XBVY2Yhg4Kw="
+  },
+  {
+    "s": "SUtLDqNnDptrjyT5UzDAyQ==",
+    "i": "Dfc6wnw7RaFKHs8U",
+    "c": "RZOphhDGWXu7C3sK9YlHROVujaTw/f7rVJbWqlFIXxmRkHbMeCJ36cpycXhEGdc="
   }
 ];
 const ITERATIONS = 250000;   // must match lunch_codes.py
@@ -228,7 +273,11 @@ form.addEventListener("submit", async (e) => {
   busy = false; submitBtn.disabled = false; submitBtn.textContent = "Unlock";
 
   if (link && /^https:\/\//.test(link)) {
-    document.getElementById("lunch-link").href = link;
+    // Deliberately a button + window.open, not a link: Google Analytics records
+    // clicks on links to other sites, including the full URL, and a voucher URL
+    // must not end up in GA reports. Do not turn this back into an <a href>.
+    document.getElementById("lunch-link").onclick = () =>
+      window.open(link, "_blank", "noopener,noreferrer");
     form.hidden = true;
     document.getElementById("lunch-reveal").hidden = false;
   } else {
